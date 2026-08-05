@@ -1,0 +1,26 @@
+
+<--- Last few GCs --->
+
+[33168:0000021A86BD8000]     3024 ms: Mark-Compact (reduce) 6.4 (8.5) -> 6.4 (8.8) MB, pooled: 0 MB, 0.90 / 0.00 ms  (average mu = 0.024, current mu = 0.037) external memory pressure; GC in old space requested
+[33168:0000021A86BD8000]     3025 ms: Mark-Compact (reduce) 6.4 (8.8) -> 6.4 (8.8) MB, pooled: 0 MB, 0.95 / 0.00 ms  (average mu = 0.024, current mu = 0.024) external memory pressure; GC in old space requested
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF78F21C44F node::OnFatalError+1343
+ 2: 00007FF78FE66217 v8::Function::NewInstance+423
+ 3: 00007FF78FC66C07 v8::base::AddressSpaceReservation::AddressSpaceReservation+322071
+ 4: 00007FF78FC6A914 v8::base::AddressSpaceReservation::AddressSpaceReservation+337700
+ 5: 00007FF78FC7986C v8::internal::StrongRootAllocatorBase::deallocate_impl+16604
+ 6: 00007FF78FC790AB v8::internal::StrongRootAllocatorBase::deallocate_impl+14619
+ 7: 00007FF7910FF8ED v8::base::UnsignedDivisionByConstant<unsigned __int64>+2794685
+ 8: 00007FF78FC646D0 v8::base::AddressSpaceReservation::AddressSpaceReservation+312544
+ 9: 00007FF78FC6637D v8::base::AddressSpaceReservation::AddressSpaceReservation+319885
+10: 00007FF78FA557CA v8::RegExp::GetFlags+940394
+11: 00007FF78FA5565B v8::RegExp::GetFlags+940027
+12: 00007FF78FE3D17A X509_STORE_set_get_issuer+606746
+13: 00007FF78FE3C632 X509_STORE_set_get_issuer+603858
+14: 00007FF790FB08BA v8::base::UnsignedDivisionByConstant<unsigned __int64>+1422474
+15: 00007FF790F03C06 v8::base::UnsignedDivisionByConstant<unsigned __int64>+714710
+16: 00007FF791075323 v8::base::UnsignedDivisionByConstant<unsigned __int64>+2227955
+17: 0000021A9F4C8AC7 

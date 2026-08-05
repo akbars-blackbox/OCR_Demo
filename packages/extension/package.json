@@ -1,0 +1,141 @@
+{
+  "name": "omni-debugger",
+  "displayName": "Omni — Omniscient Debugger",
+  "description": "Watches your project break and captures a normalized, secret-free incident. Phase 1: sensing only.",
+  "version": "0.1.0",
+  "publisher": "omni",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=20"
+  },
+  "categories": ["Other"],
+  "main": "./dist/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "omni.captureLastFailure",
+        "title": "Omni: Capture Last Failure",
+        "icon": "$(record)"
+      },
+      {
+        "command": "omni.showIncidents",
+        "title": "Omni: Show Incidents"
+      },
+      {
+        "command": "omni.clearIncidents",
+        "title": "Omni: Clear Captured Incidents"
+      },
+      {
+        "command": "omni.refreshIncidents",
+        "title": "Omni: Refresh Incident List",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "omni.openIncident",
+        "title": "Omni: Open Incident Details"
+      },
+      {
+        "command": "omni.revealPrimaryLocation",
+        "title": "Omni: Go To Incident Location",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "omni.showProjectProfile",
+        "title": "Omni: Show Detected Project Profile"
+      },
+      {
+        "command": "omni.exportIncidents",
+        "title": "Omni: Export Incidents as JSON"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "omni.incidents",
+          "name": "Omni Incidents",
+          "icon": "$(bug)",
+          "contextualTitle": "Omni Incidents"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        { "command": "omni.refreshIncidents", "when": "view == omni.incidents", "group": "navigation" },
+        { "command": "omni.captureLastFailure", "when": "view == omni.incidents", "group": "navigation" },
+        { "command": "omni.clearIncidents", "when": "view == omni.incidents", "group": "1_omni" },
+        { "command": "omni.exportIncidents", "when": "view == omni.incidents", "group": "1_omni" }
+      ],
+      "view/item/context": [
+        { "command": "omni.revealPrimaryLocation", "when": "view == omni.incidents && viewItem == omniIncident", "group": "inline" }
+      ]
+    },
+    "configuration": {
+      "title": "Omni",
+      "properties": {
+        "omni.capture.terminal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Capture failures from terminal commands via the shell integration API."
+        },
+        "omni.capture.diagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Capture error-severity diagnostics (type errors, lint errors) from saved files."
+        },
+        "omni.capture.tasks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Capture failures from tasks and test runs."
+        },
+        "omni.capture.browser": {
+          "type": "boolean",
+          "default": true,
+          "description": "For detected web projects, attach to the dev server over CDP to capture console errors, failed requests and a screenshot. Degrades to nothing if unavailable."
+        },
+        "omni.capture.browser.port": {
+          "type": "number",
+          "default": 9222,
+          "description": "Chrome DevTools Protocol remote debugging port to attach to."
+        },
+        "omni.diagnostics.debounceMs": {
+          "type": "number",
+          "default": 800,
+          "description": "How long an error diagnostic must survive before it becomes an incident."
+        },
+        "omni.recentlyEditedFiles.max": {
+          "type": "number",
+          "default": 10,
+          "description": "How many recently-saved files to record on each incident."
+        },
+        "omni.retention.rawSignalDays": {
+          "type": "number",
+          "default": 30,
+          "description": "How long raw captured signals are kept. Incidents themselves are kept indefinitely."
+        },
+        "omni.notifications": {
+          "type": "string",
+          "enum": ["none", "statusBarOnly", "toast"],
+          "default": "statusBarOnly",
+          "description": "How loudly to announce a captured incident. Phase 1 defaults to quiet."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "vsix": "vsce package --no-dependencies --out omni-debugger-0.1.0.vsix"
+  },
+  "dependencies": {
+    "@omni/core": "*",
+    "node-sqlite3-wasm": "^0.8.30"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2"
+  }
+}

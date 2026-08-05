@@ -1,0 +1,48 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\XRIG\Desktop\Agent_OCR\fixtures\fastapi-broken
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 1 item
+
+tests\test_bug_07_missing_index.py F                                     [100%]
+
+================================== FAILURES ===================================
+_________ test_session_events_come_back_within_the_statement_timeout __________
+
+    def test_session_events_come_back_within_the_statement_timeout():
+        seed()
+        db.reset_request()
+>       events = events_for_session("s-42")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_bug_07_missing_index.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\reports.py:49: in events_for_session
+    return db.find_by("events", "session_id", session_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <app.db.Database object at 0x000002562F0174D0>, table_name = 'events'
+column = 'session_id', value = 's-42'
+
+    def find_by(self, table_name: str, column: str, value: object) -> list[dict]:
+        self._account()
+        table = self.tables[table_name]
+    
+        if column not in table.indexed_columns:
+            # An unindexed lookup is a full scan, and a full scan of a big
+            # table blows the statement timeout.
+            elapsed = len(table.rows) * self.ROW_SCAN_COST_S
+            time.sleep(min(elapsed, self.STATEMENT_TIMEOUT_S))
+            if elapsed > self.STATEMENT_TIMEOUT_S:
+>               raise QueryTimeout(
+                    f"statement timeout after {self.STATEMENT_TIMEOUT_S}s scanning "
+                    f"{len(table.rows)} rows of {table_name}.{column} � no index on this column"
+                )
+E               app.db.QueryTimeout: statement timeout after 0.25s scanning 20000 rows of events.session_id � no index on this column
+
+app\db.py:89: QueryTimeout
+=========================== short test summary info ===========================
+FAILED tests/test_bug_07_missing_index.py::test_session_events_come_back_within_the_statement_timeout
+============================== 1 failed in 0.31s ==============================

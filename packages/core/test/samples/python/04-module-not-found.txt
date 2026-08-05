@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\import_error.py", line 1, in <module>
+    import definitely_not_installed
+ModuleNotFoundError: No module named 'definitely_not_installed'

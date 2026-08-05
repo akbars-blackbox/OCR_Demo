@@ -1,0 +1,5 @@
+ERROR: Could not find a version that satisfies the requirement omni-definitely-not-a-real-package-9f2a (from versions: none)
+
+[notice] A new release of pip is available: 26.0.1 -> 26.2.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+ERROR: No matching distribution found for omni-definitely-not-a-real-package-9f2a

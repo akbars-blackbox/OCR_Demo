@@ -1,0 +1,18 @@
+node_modules/
+dist/
+out/
+*.vsix
+*.tsbuildinfo
+.omni/
+coverage/
+.vitest/
+
+# Fixture projects are checked in as source, but never their installs
+fixtures/**/node_modules/
+fixtures/**/.venv/
+fixtures/**/dist/
+fixtures/**/__pycache__/
+fixtures/**/*.pyc
+
+# The demo app carries its own git history
+demo/

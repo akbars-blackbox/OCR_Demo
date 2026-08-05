@@ -1,0 +1,21 @@
+{
+  "id": "fastapi-04-n-plus-one-query",
+  "project": "fastapi-broken",
+  "title": "N+1 query inside a nested loop",
+  "description": "order_totals_for_all_users issues one query per user and then one more per order, blowing the connection pool budget.",
+  "language": "python",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "app/users.py",
+    "symbol": "order_totals_for_all_users"
+  },
+  "locatable": false,
+  "repro": {
+    "command": "python -m pytest tests/test_bug_04_n_plus_one.py",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/fastapi-04-n-plus-one-query.txt",
+  "expectedPrimaryFile": "app/db.py",
+  "notes": "Expected Phase-1 location miss. The exception is raised inside app/db.py, so the deepest project-owned frame is the data layer rather than the caller that issued the bad query pattern. In a real service the same error would come from site-packages and the first project-owned frame would be the caller; here the fake database is project code, so the stack legitimately points at it. Locating this correctly is Phase 3 diagnosis work, not sensing work."
+}

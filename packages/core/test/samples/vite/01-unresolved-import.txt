@@ -1,0 +1,11 @@
+vite v6.4.3 building for production...
+transforming...
+✓ 3 modules transformed.
+✗ Build failed in 31ms
+error during build:
+Could not resolve "./does-not-exist.js" from "vite/unresolved-import/main.js"
+file: C:/Users/XRIG/AppData/Local/Temp/omni-samples/vite/unresolved-import/main.js
+    at getRollupError (file:///C:/Users/XRIG/Desktop/Agent_OCR/fixtures/vite-react-broken/node_modules/rollup/dist/es/shared/parseAst.js:317:41)
+    at error (file:///C:/Users/XRIG/Desktop/Agent_OCR/fixtures/vite-react-broken/node_modules/rollup/dist/es/shared/parseAst.js:313:42)
+    at ModuleLoader.handleInvalidResolvedId (file:///C:/Users/XRIG/Desktop/Agent_OCR/fixtures/vite-react-broken/node_modules/rollup/dist/es/shared/node-entry.js:21928:24)
+    at file:///C:/Users/XRIG/Desktop/Agent_OCR/fixtures/vite-react-broken/node_modules/rollup/dist/es/shared/node-entry.js:21888:26

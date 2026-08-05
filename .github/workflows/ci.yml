@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+# PHASE-1-SENSING.md §5.5: "CI fails if any file in packages/core imports
+# vscode." That is enforced twice below — once by the lint step's
+# no-restricted-imports rule and once by boundary.test.ts — because the rule is
+# load-bearing for Phase 5 and a single point of enforcement is one skipped
+# step away from not being enforced at all.
+
+jobs:
+  verify:
+    name: verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # §5.1 requires a clean install on Windows and one Unix-like OS.
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint (includes the core/vscode boundary rule)
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm test
+
+      - name: Package
+        run: npm run package
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: omni-vsix
+          path: packages/extension/*.vsix
+          if-no-files-found: error
+
+  gate:
+    name: Phase 1 exit gate
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Exit gate
+        run: npm run gate
+
+  # The fixture recordings are committed, so they can drift from what the
+  # reproductions actually produce when a dependency updates. This job is
+  # allowed to fail without blocking a merge — a drifted recording means the
+  # fixtures need re-recording and reviewing by a human, not that the change
+  # under review is wrong.
+  recordings:
+    name: fixture recordings still current
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Install fixture dependencies
+        run: |
+          npm --prefix fixtures/vite-react-broken install
+          python -m venv fixtures/fastapi-broken/.venv
+          fixtures/fastapi-broken/.venv/bin/python -m pip install --quiet fastapi httpx pytest
+      - name: Check recordings
+        run: node scripts/record-fixtures.mjs --check

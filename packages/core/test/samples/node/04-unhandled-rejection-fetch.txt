@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: Error: bad port
+      at makeNetworkError (node:internal/deps/undici/undici:11566:35)
+      at mainFetch (node:internal/deps/undici/undici:12949:22)
+      at fetching (node:internal/deps/undici/undici:12936:7)
+      at fetch (node:internal/deps/undici/undici:12800:20)
+      at fetch (node:internal/deps/undici/undici:17407:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+      at load (file:///C:/Users/XRIG/AppData/Local/Temp/omni-samples/node/unhandled-rejection.mjs:2:21)
+      at file:///C:/Users/XRIG/AppData/Local/Temp/omni-samples/node/unhandled-rejection.mjs:5:7
+      at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+      at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+}
+
+Node.js v24.14.1

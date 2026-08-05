@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\direct_cause.py", line 11, in boot
+    read()
+    ~~~~^^
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\direct_cause.py", line 6, in read
+    raise KeyError("DATABASE_URL")
+KeyError: 'DATABASE_URL'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\direct_cause.py", line 16, in <module>
+    boot()
+    ~~~~^^
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\direct_cause.py", line 13, in boot
+    raise ConfigError("missing configuration") from exc
+ConfigError: missing configuration

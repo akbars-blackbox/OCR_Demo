@@ -1,0 +1,19 @@
+{
+  "id": "react-05-unhandled-401",
+  "project": "vite-react-broken",
+  "title": "fetchJson ignores response.ok, so a 401 body is parsed as data",
+  "description": "An authentication failure returns an error object that flows into code expecting a page payload, which then throws on the missing items array.",
+  "language": "ts",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "src/api/client.ts",
+    "symbol": "fetchJson"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "npx vitest run tests/bug-05-unhandled-401.test.ts",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/react-05-unhandled-401.txt"
+}

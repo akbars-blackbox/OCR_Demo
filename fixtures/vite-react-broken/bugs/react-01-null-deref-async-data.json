@@ -1,0 +1,19 @@
+{
+  "id": "react-01-null-deref-async-data",
+  "project": "vite-react-broken",
+  "title": "Null dereference on async data before it loads",
+  "description": "UserCard reads user.profile.displayName unconditionally, but user is null until the fetch resolves, so the first render throws.",
+  "language": "ts",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "src/components/UserCard.tsx",
+    "symbol": "UserCard"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "npx vitest run tests/bug-01-null-deref.test.tsx",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/react-01-null-deref-async-data.txt"
+}

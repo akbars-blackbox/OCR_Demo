@@ -1,0 +1,19 @@
+{
+  "id": "react-02-missing-key-stale-render",
+  "project": "vite-react-broken",
+  "title": "Index used as React key keeps a stale row alive",
+  "description": "TodoList keys rows by array index, so removing an item reuses the surviving row component instead of remounting it; the row keeps its mount-time snapshot and looks up an owner that is no longer loaded.",
+  "language": "ts",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "src/components/TodoList.tsx",
+    "symbol": "TodoList"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "npx vitest run tests/bug-02-missing-key.test.tsx",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/react-02-missing-key-stale-render.txt"
+}

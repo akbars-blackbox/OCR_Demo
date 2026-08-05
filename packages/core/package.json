@@ -1,0 +1,21 @@
+{
+  "name": "@omni/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Omni core — incident normalization, parsers, fingerprinting, redaction, store. MUST NOT import vscode.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./incident": "./dist/incident/index.js",
+    "./store": "./dist/store/index.js",
+    "./project": "./dist/project/index.js"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "node-sqlite3-wasm": "^0.8.30"
+  }
+}

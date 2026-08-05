@@ -1,0 +1,30 @@
+
+ RUN  v2.1.9 C:/Users/XRIG/Desktop/Agent_OCR/fixtures/vite-react-broken
+
+ ❯ tests/bug-06-css-class-typo.test.tsx (1 test | 1 failed) 13ms
+   × Dashboard > lays its panels out on the grid 12ms
+     → expected '_dashboardGrd_8b5277' to be '_dashboardGrid_8b5277' // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  01:38:49
+   Duration  1.04s (transform 59ms, setup 0ms, collect 208ms, tests 13ms, environment 518ms, prepare 107ms)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/bug-06-css-class-typo.test.tsx > Dashboard > lays its panels out on the grid
+AssertionError: expected '_dashboardGrd_8b5277' to be '_dashboardGrid_8b5277' // Object.is equality
+
+Expected: "_dashboardGrid_8b5277"
+Received: "_dashboardGrd_8b5277"
+
+ ❯ tests/bug-06-css-class-typo.test.tsx:13:32
+     11|     // Nothing throws here — the layout is simply wrong. This is the o…
+     12|     // bug with no stack trace to capture, on purpose.
+     13|     expect(section?.className).toBe(styles.dashboardGrid);
+       |                                ^
+     14|   });
+     15| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

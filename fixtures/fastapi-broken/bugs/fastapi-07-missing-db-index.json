@@ -1,0 +1,21 @@
+{
+  "id": "fastapi-07-missing-db-index",
+  "project": "fastapi-broken",
+  "title": "Unindexed column forces a full scan past the statement timeout",
+  "description": "events.session_id has no index, so events_for_session scans the whole events table and trips the statement timeout.",
+  "language": "python",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "app/reports.py",
+    "symbol": "events_for_session"
+  },
+  "locatable": false,
+  "repro": {
+    "command": "python -m pytest tests/test_bug_07_missing_index.py",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/fastapi-07-missing-db-index.txt",
+  "expectedPrimaryFile": "app/db.py",
+  "notes": "Expected Phase-1 location miss. The exception is raised inside app/db.py, so the deepest project-owned frame is the data layer rather than the caller that issued the bad query pattern. In a real service the same error would come from site-packages and the first project-owned frame would be the caller; here the fake database is project code, so the stack legitimately points at it. Locating this correctly is Phase 3 diagnosis work, not sensing work."
+}

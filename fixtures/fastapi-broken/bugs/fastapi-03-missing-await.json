@@ -1,0 +1,19 @@
+{
+  "id": "fastapi-03-missing-await",
+  "project": "fastapi-broken",
+  "title": "Coroutine used without await",
+  "description": "build_report calls fetch_summary without awaiting it, so summary is a coroutine object and subscripting it raises TypeError.",
+  "language": "python",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "app/reports.py",
+    "symbol": "build_report"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "python -m pytest tests/test_bug_03_missing_await.py",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/fastapi-03-missing-await.txt"
+}

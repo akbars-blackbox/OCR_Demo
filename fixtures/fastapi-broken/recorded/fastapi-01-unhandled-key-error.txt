@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\XRIG\Desktop\Agent_OCR\fixtures\fastapi-broken
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 1 item
+
+tests\test_bug_01_key_error.py F                                         [100%]
+
+================================== FAILURES ===================================
+____________________ test_plan_defaults_when_not_supplied _____________________
+
+    def test_plan_defaults_when_not_supplied():
+        # `plan` is optional in the API contract; a client that omits it should
+        # land on the free tier.
+>       assert get_user_plan({"user_id": 7}) == "7:free"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_bug_01_key_error.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+payload = {'user_id': 7}
+
+    def get_user_plan(payload: dict) -> str:
+        """SEEDED BUG 01 � unhandled KeyError.
+    
+        `plan` is optional in the request body, but this reads it directly, so any
+        request that omits it raises instead of falling back to the free tier.
+        """
+        user_id = payload["user_id"]
+>       plan = payload["plan"]
+               ^^^^^^^^^^^^^^^
+E       KeyError: 'plan'
+
+app\users.py:18: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_bug_01_key_error.py::test_plan_defaults_when_not_supplied
+============================== 1 failed in 0.05s ==============================

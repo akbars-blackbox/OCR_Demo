@@ -1,0 +1,47 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\XRIG\Desktop\Agent_OCR\fixtures\fastapi-broken
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 1 item
+
+tests\test_bug_03_missing_await.py F                                     [100%]
+
+================================== FAILURES ===================================
+_________________________ test_report_names_the_user __________________________
+
+    def test_report_names_the_user():
+>       assert asyncio.run(build_report(3)) == "user 3 spent 4200"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_bug_03_missing_await.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_id = 3
+
+    async def build_report(user_id: int) -> str:
+        """SEEDED BUG 03 � missing await.
+    
+        `fetch_summary` is a coroutine function; calling it without `await` yields a
+        coroutine object, and subscripting that raises.
+        """
+        summary = fetch_summary(user_id)
+>       return f"user {summary['user_id']} spent {summary['total_cents']}"
+                       ^^^^^^^^^^^^^^^^^^
+E       TypeError: 'coroutine' object is not subscriptable
+
+app\reports.py:26: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_bug_03_missing_await.py::test_report_names_the_user - TypeE...
+============================== 1 failed in 0.07s ==============================
+<sys>:0: RuntimeWarning: coroutine 'fetch_summary' was never awaited

@@ -1,0 +1,95 @@
+
+ RUN  v2.1.9 C:/Users/XRIG/Desktop/Agent_OCR/fixtures/vite-react-broken
+
+ ❯ tests/bug-07-infinite-effect.test.tsx (1 test | 1 failed) 72ms
+   × usePolling > settles after the first load instead of re-running forever 71ms
+     → usePolling: effect re-ran 26 times without the inputs changing — a dependency has an unstable identity
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+     Errors  1 error
+   Start at  01:40:28
+   Duration  1.06s (transform 23ms, setup 0ms, collect 174ms, tests 72ms, environment 499ms, prepare 101ms)
+
+stderr | tests/bug-07-infinite-effect.test.tsx > usePolling > settles after the first load instead of re-running forever
+Error: Uncaught [Error: usePolling: effect re-ran 26 times without the inputs changing — a dependency has an unstable identity]
+    at reportException (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\helpers\runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:353:9)
+    at invokeEventListeners (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\generated\EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:4213:16)
+    at invokeGuardedCallback (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:4277:31)
+    at reportUncaughtErrorInDEV (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:22877:5)
+    at captureCommitPhaseError (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:27165:5) Error: usePolling: effect re-ran 26 times without the inputs changing — a dependency has an unstable identity
+    at C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\src\hooks\usePolling.ts:26:13
+    at commitHookEffectListMount (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:23189:26)
+    at commitPassiveMountOnFiber (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:24970:11)
+    at commitPassiveMountEffects_complete (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:24930:9)
+    at commitPassiveMountEffects_begin (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:24917:7)
+    at commitPassiveMountEffects (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:24905:3)
+    at flushPassiveEffectsImpl (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:27078:3)
+    at flushPassiveEffects (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:27023:14)
+    at C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:26808:9
+    at workLoop (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\scheduler\cjs\scheduler.development.js:266:34)
+The above error occurred in the <Widget> component:
+
+    at Widget (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\tests\bug-07-infinite-effect.test.tsx:10:39)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/bug-07-infinite-effect.test.tsx > usePolling > settles after the first load instead of re-running forever
+Error: usePolling: effect re-ran 26 times without the inputs changing — a dependency has an unstable identity
+ ❯ src/hooks/usePolling.ts:26:13
+     24|     runs.current += 1;
+     25|     if (runs.current > MAX_EFFECT_RUNS) {
+     26|       throw new Error(
+       |             ^
+     27|         `usePolling: effect re-ran ${runs.current} times without the i…
+     28|           'a dependency has an unstable identity',
+ ❯ commitHookEffectListMount node_modules/react-dom/cjs/react-dom.development.js:23189:26
+ ❯ commitPassiveMountOnFiber node_modules/react-dom/cjs/react-dom.development.js:24970:11
+ ❯ commitPassiveMountEffects_complete node_modules/react-dom/cjs/react-dom.development.js:24930:9
+ ❯ commitPassiveMountEffects_begin node_modules/react-dom/cjs/react-dom.development.js:24917:7
+ ❯ commitPassiveMountEffects node_modules/react-dom/cjs/react-dom.development.js:24905:3
+ ❯ flushPassiveEffectsImpl node_modules/react-dom/cjs/react-dom.development.js:27078:3
+ ❯ flushPassiveEffects node_modules/react-dom/cjs/react-dom.development.js:27023:14
+ ❯ node_modules/react-dom/cjs/react-dom.development.js:26808:9
+ ❯ workLoop node_modules/scheduler/cjs/scheduler.development.js:266:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: usePolling: effect re-ran 26 times without the inputs changing — a dependency has an unstable identity
+ ❯ src/hooks/usePolling.ts:26:13
+     24|     runs.current += 1;
+     25|     if (runs.current > MAX_EFFECT_RUNS) {
+     26|       throw new Error(
+       |             ^
+     27|         `usePolling: effect re-ran ${runs.current} times without the i…
+     28|           'a dependency has an unstable identity',
+ ❯ commitHookEffectListMount node_modules/react-dom/cjs/react-dom.development.js:23189:26
+ ❯ commitPassiveMountOnFiber node_modules/react-dom/cjs/react-dom.development.js:24970:11
+ ❯ commitPassiveMountEffects_complete node_modules/react-dom/cjs/react-dom.development.js:24930:9
+ ❯ commitPassiveMountEffects_begin node_modules/react-dom/cjs/react-dom.development.js:24917:7
+ ❯ commitPassiveMountEffects node_modules/react-dom/cjs/react-dom.development.js:24905:3
+ ❯ flushPassiveEffectsImpl node_modules/react-dom/cjs/react-dom.development.js:27078:3
+ ❯ flushPassiveEffects node_modules/react-dom/cjs/react-dom.development.js:27023:14
+ ❯ node_modules/react-dom/cjs/react-dom.development.js:26808:9
+ ❯ workLoop node_modules/scheduler/cjs/scheduler.development.js:266:34
+
+This error originated in "tests/bug-07-infinite-effect.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "settles after the first load instead of re-running forever". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+

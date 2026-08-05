@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\attribute_error.py", line 10, in <module>
+    display(Session())
+    ~~~~~~~^^^^^^^^^^^
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\attribute_error.py", line 7, in display
+    return session.user.name.upper()
+           ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'name'

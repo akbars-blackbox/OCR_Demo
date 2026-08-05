@@ -1,0 +1,12 @@
+# Normalize line endings in source so the repo is identical on every machine.
+* text=auto eol=lf
+
+# Recorded tool output is evidence, not source. Git must not rewrite a byte of
+# it: these files are compared against live runs by
+# `scripts/record-fixtures.mjs --check`, and a line-ending rewrite would report
+# every recording as drifted on a Windows checkout.
+fixtures/*/recorded/*.txt      -text
+packages/core/test/samples/**  -text
+
+*.vsix binary
+*.wasm binary

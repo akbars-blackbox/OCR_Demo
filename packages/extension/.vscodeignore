@@ -1,0 +1,17 @@
+.vscode/**
+src/**
+out/**
+build.mjs
+tsconfig.json
+*.vsix
+
+# Source maps are useful locally and are dead weight in the marketplace build.
+**/*.map
+
+# Bundled output is JS; the only .ts left would be stray type declarations.
+**/*.ts
+!dist/node_modules/**/*.d.ts
+
+# dist/node_modules holds the vendored node-sqlite3-wasm (see build.mjs) and
+# must survive `vsce package --no-dependencies`.
+!dist/node_modules/**

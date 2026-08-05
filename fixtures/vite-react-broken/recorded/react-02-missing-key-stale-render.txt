@@ -1,0 +1,87 @@
+
+ RUN  v2.1.9 C:/Users/XRIG/Desktop/Agent_OCR/fixtures/vite-react-broken
+
+ ❯ tests/bug-02-missing-key.test.tsx (1 test | 1 failed) 17ms
+   × TodoList > drops a row cleanly when its todo is removed 17ms
+     → No owner 1 is loaded for this list
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  01:38:41
+   Duration  1.03s (transform 25ms, setup 0ms, collect 176ms, tests 17ms, environment 523ms, prepare 100ms)
+
+stderr | tests/bug-02-missing-key.test.tsx > TodoList > drops a row cleanly when its todo is removed
+Error: Uncaught [Error: No owner 1 is loaded for this list]
+    at reportException (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\helpers\runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:353:9)
+    at invokeEventListeners (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\generated\EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:4213:16)
+    at invokeGuardedCallback (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:4277:31)
+    at beginWork$1 (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:27490:7)
+    at performUnitOfWork (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:26599:12) Error: No owner 1 is loaded for this list
+    at lookupOwner (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\src\components\TodoList.tsx:47:11)
+    at TodoRow (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\src\components\TodoList.tsx:36:17)
+    at renderWithHooks (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at updateFunctionComponent (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:19617:20)
+    at beginWork (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\generated\EventListener.js:26:30)
+    at innerInvokeEventListeners (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:350:25)
+    at invokeEventListeners (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+Error: Uncaught [Error: No owner 1 is loaded for this list]
+    at reportException (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\helpers\runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:353:9)
+    at invokeEventListeners (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\generated\EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:4213:16)
+    at invokeGuardedCallback (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:4277:31)
+    at beginWork$1 (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:27490:7)
+    at performUnitOfWork (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:26599:12) Error: No owner 1 is loaded for this list
+    at lookupOwner (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\src\components\TodoList.tsx:47:11)
+    at TodoRow (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\src\components\TodoList.tsx:36:17)
+    at renderWithHooks (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at updateFunctionComponent (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:19617:20)
+    at beginWork (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\generated\EventListener.js:26:30)
+    at innerInvokeEventListeners (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:350:25)
+    at invokeEventListeners (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+The above error occurred in the <TodoRow> component:
+
+    at TodoRow (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\src\components\TodoList.tsx:17:20)
+    at ul
+    at TodoList (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\vite-react-broken\src\components\TodoList.tsx:5:21)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/bug-02-missing-key.test.tsx > TodoList > drops a row cleanly when its todo is removed
+Error: No owner 1 is loaded for this list
+ ❯ lookupOwner src/components/TodoList.tsx:47:11
+     45|   const owner = owners.find((o) => o.id === ownerId);
+     46|   if (!owner) {
+     47|     throw new Error(`No owner ${ownerId} is loaded for this list`);
+       |           ^
+     48|   }
+     49|   return owner;
+ ❯ TodoRow src/components/TodoList.tsx:36:17
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError node_modules/react-dom/cjs/react-dom.development.js:25889:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

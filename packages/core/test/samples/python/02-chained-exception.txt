@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\chained.py", line 7, in handle
+    return parse(value)
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\chained.py", line 2, in parse
+    return int(value)
+ValueError: invalid literal for int() with base 10: 'twelve'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\chained.py", line 12, in <module>
+    handle("twelve")
+    ~~~~~~^^^^^^^^^^
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\chained.py", line 9, in handle
+    raise RuntimeError("could not handle request payload")
+RuntimeError: could not handle request payload

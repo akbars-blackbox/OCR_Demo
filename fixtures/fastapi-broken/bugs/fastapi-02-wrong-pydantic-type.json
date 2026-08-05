@@ -1,0 +1,19 @@
+{
+  "id": "fastapi-02-wrong-pydantic-type",
+  "project": "fastapi-broken",
+  "title": "total_cents declared int while the client sends a decimal string",
+  "description": "CreateOrder.total_cents is typed int. Pydantic v2 coerces \"1999\" but refuses \"19.99\", so every request from the checkout form fails validation.",
+  "language": "python",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "app/schemas.py",
+    "symbol": "CreateOrder"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "python -m pytest tests/test_bug_02_pydantic_type.py",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/fastapi-02-wrong-pydantic-type.txt"
+}

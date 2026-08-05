@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\XRIG\Desktop\Agent_OCR\fixtures\fastapi-broken
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 1 item
+
+tests\test_bug_06_naive_datetime.py F                                    [100%]
+
+================================== FAILURES ===================================
+_________________ test_a_freshly_issued_token_is_not_expired __________________
+
+    def test_a_freshly_issued_token_is_not_expired():
+>       assert token_is_expired(issue_token()) is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_bug_06_naive_datetime.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+issued_at = datetime.datetime(2026, 8, 5, 20, 13, 21, 301165, tzinfo=datetime.timezone.utc)
+
+    def token_is_expired(issued_at: datetime) -> bool:
+        """SEEDED BUG 06 � timezone-naive datetime comparison.
+    
+        Tokens are issued with a UTC-aware timestamp, but the expiry check builds a
+        naive `datetime.now()`, and Python refuses to compare the two.
+        """
+        expires_at = issued_at + timedelta(hours=1)
+>       return datetime.now() > expires_at
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can't compare offset-naive and offset-aware datetimes
+
+app\reports.py:36: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_bug_06_naive_datetime.py::test_a_freshly_issued_token_is_not_expired
+============================== 1 failed in 0.05s ==============================

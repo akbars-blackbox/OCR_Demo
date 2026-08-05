@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\XRIG\Desktop\Agent_OCR\fixtures\fastapi-broken
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 1 item
+
+tests\test_bug_04_n_plus_one.py F                                        [100%]
+
+================================== FAILURES ===================================
+__________________ test_totals_stay_within_the_query_budget ___________________
+
+    def test_totals_stay_within_the_query_budget():
+        seed()
+        db.reset_request()
+>       totals = order_totals_for_all_users()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_bug_04_n_plus_one.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\users.py:35: in order_totals_for_all_users
+    fresh = db.get("orders", order["id"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\db.py:72: in get
+    self._account()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <app.db.Database object at 0x000002A85E3F74D0>
+
+    def _account(self) -> None:
+        self.queries_this_request += 1
+        if self.queries_this_request > self.QUERY_BUDGET:
+>           raise QueryBudgetExceeded(
+                f"request issued {self.queries_this_request} queries, "
+                f"budget is {self.QUERY_BUDGET} � this looks like an N+1"
+            )
+E           app.db.QueryBudgetExceeded: request issued 21 queries, budget is 20 � this looks like an N+1
+
+app\db.py:66: QueryBudgetExceeded
+=========================== short test summary info ===========================
+FAILED tests/test_bug_04_n_plus_one.py::test_totals_stay_within_the_query_budget
+============================== 1 failed in 0.07s ==============================

@@ -1,0 +1,19 @@
+{
+  "id": "react-04-off-by-one-slice",
+  "project": "vite-react-broken",
+  "title": "Off-by-one when summarising the last page",
+  "description": "pageSummary computes lastIndex as firstIndex + page.length, which is one past the last element, so the final page dereferences undefined.",
+  "language": "ts",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "src/lib/pagination.ts",
+    "symbol": "pageSummary"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "npx vitest run tests/bug-04-off-by-one.test.ts",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/react-04-off-by-one-slice.txt"
+}

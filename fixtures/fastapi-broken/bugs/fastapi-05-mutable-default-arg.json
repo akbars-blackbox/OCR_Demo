@@ -1,0 +1,19 @@
+{
+  "id": "fastapi-05-mutable-default-arg",
+  "project": "fastapi-broken",
+  "title": "Mutable default argument shared across calls",
+  "description": "collect_warnings defaults warnings to a list literal, which is created once at definition time and accumulates state across requests until the duplicate check rejects a legitimate warning.",
+  "language": "python",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "app/users.py",
+    "symbol": "collect_warnings"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "python -m pytest tests/test_bug_05_mutable_default.py",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/fastapi-05-mutable-default-arg.txt"
+}

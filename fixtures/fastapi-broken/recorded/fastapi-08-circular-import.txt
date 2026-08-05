@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\XRIG\Desktop\Agent_OCR\fixtures\fastapi-broken
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 1 item
+
+tests\test_bug_08_circular_import.py F                                   [100%]
+
+================================== FAILURES ===================================
+______________________ test_charging_renders_an_invoice _______________________
+
+    def test_charging_renders_an_invoice():
+>       from app.billing import charge
+
+tests\test_bug_08_circular_import.py:2: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\billing.py:14: in <module>
+    from .invoices import format_invoice
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """Invoice rendering.
+    
+    SEEDED BUG 08 � circular import (the other half). See `billing.py`.
+    Do not fix.
+    """
+    
+    from __future__ import annotations
+    
+>   from .billing import TAX_RATE
+E   ImportError: cannot import name 'TAX_RATE' from partially initialized module 'app.billing' (most likely due to a circular import) (C:\Users\XRIG\Desktop\Agent_OCR\fixtures\fastapi-broken\app\billing.py)
+
+app\invoices.py:9: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_bug_08_circular_import.py::test_charging_renders_an_invoice
+============================== 1 failed in 0.05s ==============================

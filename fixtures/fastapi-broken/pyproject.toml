@@ -1,0 +1,12 @@
+[project]
+name = "fastapi-broken"
+version = "0.0.0"
+description = "Deliberately broken FastAPI service. Eight seeded bugs, ground truth in bugs/. Do not fix these."
+requires-python = ">=3.11"
+dependencies = ["fastapi", "httpx", "pydantic"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

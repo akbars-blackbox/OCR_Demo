@@ -1,0 +1,4 @@
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\syntax_error.py", line 1
+    def broken(:
+               ^
+SyntaxError: invalid syntax

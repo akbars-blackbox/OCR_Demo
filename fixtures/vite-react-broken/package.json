@@ -1,0 +1,26 @@
+{
+  "name": "vite-react-broken",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Deliberately broken Vite + React + TS app. Eight seeded bugs, each with recorded ground truth in bugs/. Do not fix these.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

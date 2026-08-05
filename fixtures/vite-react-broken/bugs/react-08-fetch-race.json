@@ -1,0 +1,19 @@
+{
+  "id": "react-08-fetch-race",
+  "project": "vite-react-broken",
+  "title": "Overlapping fetches write to the same slot with no sequence guard",
+  "description": "ProfileLoader.select stores whichever response arrives last, so a slow earlier request overwrites a fast later one with a differently-shaped legacy payload.",
+  "language": "ts",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "src/lib/raceFetch.ts",
+    "symbol": "ProfileLoader.select"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "npx vitest run tests/bug-08-fetch-race.test.ts",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/react-08-fetch-race.txt"
+}

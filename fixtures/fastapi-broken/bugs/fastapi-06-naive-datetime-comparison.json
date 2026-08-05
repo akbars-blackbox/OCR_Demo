@@ -1,0 +1,19 @@
+{
+  "id": "fastapi-06-naive-datetime-comparison",
+  "project": "fastapi-broken",
+  "title": "Naive datetime compared against an aware one",
+  "description": "token_is_expired builds datetime.now() with no timezone and compares it to a UTC-aware issue time, which Python refuses to order.",
+  "language": "python",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "app/reports.py",
+    "symbol": "token_is_expired"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "python -m pytest tests/test_bug_06_naive_datetime.py",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/fastapi-06-naive-datetime-comparison.txt"
+}

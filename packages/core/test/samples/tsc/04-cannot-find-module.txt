@@ -1,0 +1,1 @@
+ts/src/missing-import.ts(1,25): error TS2307: Cannot find module './nowhere' or its corresponding type declarations.

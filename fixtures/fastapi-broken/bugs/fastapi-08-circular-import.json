@@ -1,0 +1,22 @@
+{
+  "id": "fastapi-08-circular-import",
+  "project": "fastapi-broken",
+  "title": "billing and invoices import each other at module scope",
+  "description": "Whichever module is imported first is still partially initialised when the other reads a name off it. The traceback points at the failing import in invoices.py; the other half of the cycle is billing.py.",
+  "language": "python",
+  "expectedKind": "build",
+  "rootCause": {
+    "file": "app/invoices.py",
+    "symbol": "format_invoice",
+    "relatedFiles": [
+      "app/billing.py"
+    ]
+  },
+  "locatable": true,
+  "repro": {
+    "command": "python -m pytest tests/test_bug_08_circular_import.py",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/fastapi-08-circular-import.txt"
+}

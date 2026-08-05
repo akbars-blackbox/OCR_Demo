@@ -1,0 +1,19 @@
+{
+  "id": "fastapi-01-unhandled-key-error",
+  "project": "fastapi-broken",
+  "title": "Optional request field read with [] instead of .get()",
+  "description": "get_user_plan reads payload[\"plan\"], but plan is optional in the API contract, so any request that omits it raises KeyError instead of defaulting to the free tier.",
+  "language": "python",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "app/users.py",
+    "symbol": "get_user_plan"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "python -m pytest tests/test_bug_01_key_error.py",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/fastapi-01-unhandled-key-error.txt"
+}

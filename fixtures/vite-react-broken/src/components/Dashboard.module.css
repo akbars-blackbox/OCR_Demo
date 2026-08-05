@@ -1,0 +1,10 @@
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.panel {
+  border: 1px solid #ddd;
+  padding: 12px;
+}

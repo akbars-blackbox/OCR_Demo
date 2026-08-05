@@ -1,0 +1,1 @@
+error TS18003: No inputs were found in config file 'C:/Users/XRIG/AppData/Local/Temp/omni-samples/ts-empty/tsconfig.json'. Specified 'include' paths were '["src"]' and 'exclude' paths were '[]'.

@@ -1,0 +1,34 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\XRIG\Desktop\Agent_OCR\fixtures\fastapi-broken
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 1 item
+
+tests\test_bug_02_pydantic_type.py F                                     [100%]
+
+================================== FAILURES ===================================
+_______________________ test_accepts_a_formatted_amount _______________________
+
+    def test_accepts_a_formatted_amount():
+        # The checkout form posts amounts as decimal strings.
+>       order = parse_order({"user_id": 1, "total_cents": "19.99"})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_bug_02_pydantic_type.py:6: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+payload = {'user_id': 1, 'total_cents': '19.99'}
+
+    def parse_order(payload: dict) -> CreateOrder:
+>       return CreateOrder(**payload)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for CreateOrder
+E       total_cents
+E         Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='19.99', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.13/v/int_parsing
+
+app\schemas.py:25: ValidationError
+=========================== short test summary info ===========================
+FAILED tests/test_bug_02_pydantic_type.py::test_accepts_a_formatted_amount - ...
+============================== 1 failed in 0.10s ==============================

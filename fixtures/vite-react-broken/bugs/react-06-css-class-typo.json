@@ -1,0 +1,20 @@
+{
+  "id": "react-06-css-class-typo",
+  "project": "vite-react-broken",
+  "title": "CSS module class typo silently drops the grid layout",
+  "description": "Dashboard reads styles.dashboardGrd while the stylesheet defines dashboardGrid, so the container renders with no class. Nothing throws: this is the one seeded bug with no stack trace, included on purpose to keep the location metric honest.",
+  "language": "ts",
+  "expectedKind": "test",
+  "rootCause": {
+    "file": "src/components/Dashboard.tsx",
+    "symbol": "Dashboard"
+  },
+  "locatable": false,
+  "repro": {
+    "command": "npx vitest run tests/bug-06-css-class-typo.test.tsx",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/react-06-css-class-typo.txt",
+  "notes": "No stack trace exists for this bug. Phase 1 is expected to capture it as a test failure located in the test file, not in the root-cause file."
+}

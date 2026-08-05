@@ -1,0 +1,20 @@
+{
+  "id": "react-07-infinite-effect-loop",
+  "project": "vite-react-broken",
+  "title": "Effect depends on an object identity that changes every render",
+  "description": "usePolling puts its options object straight into the dependency array, so a caller passing an object literal re-runs the effect on every render, and the effect sets state.",
+  "language": "ts",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "src/hooks/usePolling.ts",
+    "symbol": "usePolling"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "npx vitest run tests/bug-07-infinite-effect.test.tsx",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/react-07-infinite-effect-loop.txt",
+  "notes": "React reports an error thrown inside a passive effect to the window, not to the caller, so the test installs an error listener and re-throws it with its original stack. Without that, every test passes while the component loops forever."
+}

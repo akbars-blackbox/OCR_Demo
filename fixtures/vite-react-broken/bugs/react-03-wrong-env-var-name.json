@@ -1,0 +1,19 @@
+{
+  "id": "react-03-wrong-env-var-name",
+  "project": "vite-react-broken",
+  "title": "Reads VITE_API_URL while .env declares VITE_API_BASE_URL",
+  "description": "getApiUrl reads an environment variable that is never defined, so every call takes the missing-configuration path and throws.",
+  "language": "ts",
+  "expectedKind": "runtime",
+  "rootCause": {
+    "file": "src/lib/env.ts",
+    "symbol": "getApiUrl"
+  },
+  "locatable": true,
+  "repro": {
+    "command": "npx vitest run tests/bug-03-env-var.test.ts",
+    "cwd": ".",
+    "expectNonZeroExit": true
+  },
+  "recorded": "recorded/react-03-wrong-env-var-name.txt"
+}

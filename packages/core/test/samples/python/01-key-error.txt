@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\key_error.py", line 3, in <module>
+    summarise({"subtotal": 10})
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\store.py", line 6, in summarise
+    return lookup(records, "total") + 1
+           ~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\XRIG\AppData\Local\Temp\omni-samples\python\store.py", line 2, in lookup
+    return records[key]
+           ~~~~~~~^^^^^
+KeyError: 'total'

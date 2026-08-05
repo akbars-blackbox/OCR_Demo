@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\XRIG\Desktop\Agent_OCR\fixtures\fastapi-broken
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 1 item
+
+tests\test_bug_05_mutable_default.py F                                   [100%]
+
+================================== FAILURES ===================================
+_____________ test_each_request_starts_with_an_empty_warning_list _____________
+
+    def test_each_request_starts_with_an_empty_warning_list():
+        first = collect_warnings(1)
+        assert first == ["user 1 is over quota"]
+    
+        # A second request for the same user is a separate request.
+>       second = collect_warnings(1)
+                 ^^^^^^^^^^^^^^^^^^^
+
+tests\test_bug_05_mutable_default.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_id = 1, warnings = ['user 1 is over quota']
+
+    def collect_warnings(user_id: int, warnings: list[str] = []) -> list[str]:
+        """SEEDED BUG 05 � mutable default argument.
+    
+        `warnings` is created once, at function-definition time, and shared by every
+        caller that does not pass one. The list therefore accumulates across
+        requests, and the duplicate check below eventually rejects a legitimate
+        warning.
+        """
+        message = f"user {user_id} is over quota"
+        if message in warnings:
+>           raise ValueError(f"duplicate warning for user {user_id} � state leaked between requests")
+E           ValueError: duplicate warning for user 1 � state leaked between requests
+
+app\users.py:52: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_bug_05_mutable_default.py::test_each_request_starts_with_an_empty_warning_list
+============================== 1 failed in 0.05s ==============================
