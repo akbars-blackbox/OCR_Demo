@@ -66,16 +66,29 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # §5.1 asserts a .vsix exists and is a sane size, so one has to be built
+      # before the gate runs. Without this the gate is red for a reason that has
+      # nothing to do with the code under test.
+      - run: npm run package
       - name: Exit gate
         run: npm run gate
 
-  # The fixture recordings are committed, so they can drift from what the
-  # reproductions actually produce when a dependency updates. This job is
-  # allowed to fail without blocking a merge — a drifted recording means the
-  # fixtures need re-recording and reviewing by a human, not that the change
-  # under review is wrong.
+  # The 16 seeded bugs are committed as recordings, so they can drift from what
+  # the reproductions actually produce when a dependency updates. This re-runs
+  # all sixteen for real and asserts each still yields the *same incident* —
+  # same fingerprint, same kind, same root-cause location.
+  #
+  # It deliberately does not compare bytes. The recordings were made on Windows
+  # and this runs on Linux, where pytest prints a different platform banner,
+  # different path separators and entirely different stdlib paths. Comparing
+  # text across platforms is not a check, it is a guaranteed failure.
+  #
+  # continue-on-error because it installs React and FastAPI from the network on
+  # every run: a registry hiccup should not block a merge. A genuine failure
+  # here means the fixtures need re-recording and a human needs to read the
+  # diff, not that the change under review is wrong.
   recordings:
-    name: fixture recordings still current
+    name: seeded bugs still reproduce identically
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
@@ -88,6 +101,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
+      # --check parses both the recording and the live run through the real
+      # pipeline, so core has to be built.
+      - run: npm run build
       - name: Install fixture dependencies
         run: |
           npm --prefix fixtures/vite-react-broken install
